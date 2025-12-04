@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Bienvenido a Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <ion-icon name="checkmark-circle-outline" size="large" color="success"></ion-icon>
+  <h2>¡Sesión Iniciada Correctamente!</h2>
+  <p>Estás en la ruta /home. Tarea de autenticación cumplida.</p>
+
+  <ion-button expand="block" color="danger" (click)="authService.logout()">
+    Cerrar Sesión
+  </ion-button>
+</ion-content>

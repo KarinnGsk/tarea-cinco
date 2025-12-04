@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="Volver" defaultHref="/register"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Tap'n'Pay</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Verificación de Número</h2>
+
+  <p class="ion-text-medium">
+    Hemos enviado un código de 6 dígitos al número: **{{ phoneNumber }}**.
+    Por favor, ingrésalo para continuar.
+  </p>
+
+  <ion-item lines="full" class="ion-margin-vertical">
+    <ion-label position="floating">Código de Verificación (Token)</ion-label>
+    <ion-input type="number" [(ngModel)]="verificationCode" maxlength="6" required></ion-input>
+  </ion-item>
+
+  <ion-button 
+    expand="block" 
+    class="ion-margin-top" 
+    (click)="verifyAndCreateAccount()" 
+    [disabled]="verificationCode.length !== 6">
+    Verificar y Crear Cuenta
+  </ion-button>
+
+  <div class="ion-text-center ion-margin-top">
+    <ion-button fill="clear" color="medium" (click)="sendVerificationToken()">
+      Reenviar código
+    </ion-button>
+  </div>
+</ion-content>

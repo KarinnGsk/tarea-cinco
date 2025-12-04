@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="Volver" defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Tap'n'Pay</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Crear cuenta</h2>
+
+  <ion-item lines="full">
+    <ion-label position="floating">Nombre completo</ion-label>
+    <ion-input type="text" [(ngModel)]="fullName" required></ion-input>
+  </ion-item>
+
+  <ion-item lines="full">
+    <ion-label position="floating">Correo electrónico</ion-label>
+    <ion-input type="email" [(ngModel)]="email" required></ion-input>
+  </ion-item>
+
+  <ion-item lines="full">
+    <ion-label position="floating">Contraseña</ion-label>
+    <ion-input type="password" [(ngModel)]="password" required></ion-input>
+    <ion-icon name="eye-off-outline" slot="end"></ion-icon>
+  </ion-item>
+
+  <ion-item lines="full">
+    <ion-label position="floating">Número de teléfono</ion-label>
+    <ion-input type="tel" [(ngModel)]="phoneNumber" required></ion-input>
+  </ion-item>
+
+  <ion-item lines="none" class="ion-margin-top">
+    <ion-checkbox slot="start" [(ngModel)]="acceptTerms" required></ion-checkbox>
+    <ion-label class="ion-text-wrap">
+      Acepto los **términos y condiciones** y la **política de privacidad**.
+    </ion-label>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="register()">
+    Crear mi cuenta
+  </ion-button>
+
+  <div class="ion-text-center ion-margin-top">
+    <p>¿Ya tienes cuenta?
+      <a (click)="goToLogin()">**Iniciar sesión**</a>
+    </p>
+  </div>
+</ion-content>

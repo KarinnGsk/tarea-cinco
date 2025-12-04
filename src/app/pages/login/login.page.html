@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Tap'n'Pay</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center ion-padding-vertical">
+    
+  </div>
+
+  <h2>Inicio de Sesión</h2>
+
+  <ion-item lines="full">
+    <ion-label position="floating">Correo electrónico</ion-label>
+    <ion-input type="email" [(ngModel)]="credentials.identifier" required></ion-input>
+  </ion-item>
+
+  <ion-item lines="full">
+    <ion-label position="floating">Contraseña</ion-label>
+    <ion-input type="password" [(ngModel)]="credentials.password" required></ion-input>
+    <ion-icon name="eye-off-outline" slot="end"></ion-icon>
+  </ion-item>
+
+  <div class="ion-text-right">
+    <ion-button fill="clear" color="primary" (click)="openForgotPasswordModal()">
+      ¿Olvidaste tu contraseña?
+    </ion-button>
+  </div>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="login()">
+    Ingresar
+  </ion-button>
+
+  <div class="ion-text-center ion-margin-top">
+    <p>¿No tienes cuenta?
+      <a (click)="goToRegister()">**Regístrate ahora**</a>
+    </p>
+  </div>
+</ion-content>
